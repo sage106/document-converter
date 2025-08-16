@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document Converter</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Document Converter</h1>
+        <form action="/" method="post" enctype="multipart/form-data">
+            <label for="file">Choose document:</label>
+            <input type="file" name="file" id="file" required>
+
+            <label for="output_format">Convert to:</label>
+            <select name="output_format" id="output_format">
+                <option value="">Select format</option>
+                {% for fmt in formats %}
+                    <option value="{{ fmt }}">{{ fmt.upper() }}</option>
+                {% endfor %}
+            </select>
+            
+            <div class="button-group">
+                <button type="submit" name="action" value="convert">Convert</button>
+                <button type="submit" name="action" value="edit">Edit & Convert</button>
+            </div>
+        </form>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if download_link %}
+            <div class="success">
+                {{ success }}
+                <a href="{{ download_link }}">Download your file</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

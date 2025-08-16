@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document Editor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container editor-container">
+        <h1>Document Editor</h1>
+        <form action="/save_edited" method="post">
+            <input type="hidden" name="filename" value="{{ filename }}">
+            
+            <label for="edited_text">Edit your document:</label>
+            <textarea name="edited_text" id="edited_text" required>{{ text }}</textarea>
+            
+            <label for="output_format">Save as:</label>
+            <select name="output_format" id="output_format" required>
+                <option value="">Select format</option>
+                {% for fmt in formats %}
+                    <option value="{{ fmt }}">{{ fmt.upper() }}</option>
+                {% endfor %}
+            </select>
+            
+            <div class="button-group">
+                <button type="submit">Save Document</button>
+                <a href="/" class="back-button">Back to Converter</a>
+            </div>
+        </form>
+        
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if download_link %}
+            <div class="success">
+                {{ success }}
+                <a href="{{ download_link }}">Download your file</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
